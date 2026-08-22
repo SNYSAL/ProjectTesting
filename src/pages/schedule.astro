@@ -1,0 +1,82 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ScheduleGrid from '../components/ScheduleGrid.astro';
+import { categoryColors } from '../data/schedule';
+---
+
+<Layout title="ผังรายการ">
+  <!-- Page Header -->
+  <section class="relative bg-brand-dark-800 border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-1.5 h-10 bg-brand-red rounded-full"></div>
+        <h1 class="text-3xl md:text-4xl font-bold text-white">ผังรายการ</h1>
+      </div>
+      <p class="text-gray-400 max-w-2xl">
+        ตารางรายการประจำสัปดาห์ของดาวสยาม TV ออกอากาศทุกวัน ผ่านช่อง 7 ทั่วประเทศ
+      </p>
+    </div>
+  </section>
+
+  <!-- Category Legend -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="flex flex-wrap gap-4">
+      {(Object.entries(categoryColors) as [string, typeof categoryColors[keyof typeof categoryColors]][]).map(([category, colors]) => (
+        <div class:list={['flex items-center gap-2 px-4 py-2 rounded-lg border', colors.bg, colors.border]}>
+          <span class:list={['w-3 h-3 rounded-full', colors.bg.replace('/30', '/60')]}></span>
+          <span class:list={['text-sm font-medium', colors.text]}>{category}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Full Schedule Grid -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <div class="bg-brand-dark-800 rounded-2xl border border-white/5 p-4 md:p-6">
+      <ScheduleGrid compact={false} />
+    </div>
+  </section>
+
+  <!-- Highlights Section -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <h2 class="section-title">รายการแนะนำสัปดาห์นี้</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-brand-dark-800 rounded-xl p-5 border border-white/5 hover:border-brand-red/30 transition-all">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="w-2 h-2 rounded-full bg-brand-red"></span>
+          <span class="text-xs text-brand-red font-semibold">ข่าว</span>
+        </div>
+        <h3 class="text-white font-bold mb-1">ข่าวค่ำวันนี้</h3>
+        <p class="text-gray-500 text-xs">ทุกวัน 18:00 - 19:00</p>
+        <p class="text-gray-400 text-sm mt-2">สรุปข่าวสำคัญประจำวัน กับพิธีกรมากประสบการณ์</p>
+      </div>
+      <div class="bg-brand-dark-800 rounded-xl p-5 border border-white/5 hover:border-purple-500/30 transition-all">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+          <span class="text-xs text-purple-400 font-semibold">บันเทิง</span>
+        </div>
+        <h3 class="text-white font-bold mb-1">พระ商户 Nights</h3>
+        <p class="text-gray-500 text-xs">จันทร์ - ศุกร์ 20:00 - 22:00</p>
+        <p class="text-gray-400 text-sm mt-2">ละครดราม่าเรื่องเด่นแห่งปี ที่คุณไม่ควรพลาด</p>
+      </div>
+      <div class="bg-brand-dark-800 rounded-xl p-5 border border-white/5 hover:border-green-500/30 transition-all">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="w-2 h-2 rounded-full bg-green-500"></span>
+          <span class="text-xs text-green-400 font-semibold">กีฬา</span>
+        </div>
+        <h3 class="text-white font-bold mb-1">กีฬาสุดสัปดาห์</h3>
+        <p class="text-gray-500 text-xs">เสาร์ 07:00 - 09:00</p>
+        <p class="text-gray-400 text-sm mt-2">รวมไฮไลท์และถ่ายทอดสดกีฬาจากทั่วโลก</p>
+      </div>
+      <div class="bg-brand-dark-800 rounded-xl p-5 border border-white/5 hover:border-blue-500/30 transition-all">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+          <span class="text-xs text-blue-400 font-semibold">สารคดี</span>
+        </div>
+        <h3 class="text-white font-bold mb-1">สารคดีโลก</h3>
+        <p class="text-gray-500 text-xs">ทุกวัน 22:30 - 23:30</p>
+        <p class="text-gray-400 text-sm mt-2">สารคดีคุณภาพสำรวจโลกและธรรมชาติ</p>
+      </div>
+    </div>
+  </section>
+</Layout>

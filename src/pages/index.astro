@@ -1,0 +1,180 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BreakingNews from '../components/BreakingNews.astro';
+import ScheduleGrid from '../components/ScheduleGrid.astro';
+import { newsArticles } from '../data/news';
+import { videos } from '../data/videos';
+
+const featuredArticle = newsArticles.find((a) => a.featured) || newsArticles[0];
+const latestNews = newsArticles.slice(0, 4);
+const latestVideos = videos.slice(0, 3);
+---
+
+<Layout title="หน้าแรก">
+  <!-- Breaking News Ticker -->
+  <BreakingNews />
+
+  <!-- Hero Section -->
+  <section class="relative h-[60vh] md:h-[70vh] overflow-hidden">
+    <div class="absolute inset-0">
+      <img
+        src={featuredArticle.image}
+        alt={featuredArticle.title}
+        class="w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/70 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-brand-dark/60 to-transparent"></div>
+    </div>
+    <div class="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-end pb-12 md:pb-16">
+      <div class="max-w-3xl">
+        <span class="category-tag tag-news mb-4 inline-block">{featuredArticle.category}</span>
+        <h1 class="text-3xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-4">
+          {featuredArticle.title}
+        </h1>
+        <p class="text-gray-300 text-base md:text-lg leading-relaxed mb-6 line-clamp-3">
+          {featuredArticle.excerpt}
+        </p>
+        <div class="flex items-center gap-4">
+          <a
+            href={`/news/${featuredArticle.slug}`}
+            class="inline-flex items-center gap-2 bg-brand-red hover:bg-brand-red-dark text-white px-6 py-3 rounded-lg font-semibold text-sm transition-all hover:shadow-lg hover:shadow-brand-red/30"
+          >
+            อ่านต่อ
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+          <span class="text-gray-400 text-sm">{featuredArticle.date}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Today's Schedule -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="section-title mb-0">ผังรายการวันนี้</h2>
+      <a href="/schedule" class="text-sm text-brand-gold hover:text-brand-gold-light transition-colors flex items-center gap-1">
+        ดูทั้งหมด
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- Category legend -->
+    <div class="flex flex-wrap gap-4 mb-6">
+      <span class="flex items-center gap-2 text-xs text-gray-400">
+        <span class="w-3 h-3 rounded bg-brand-red/40 border border-brand-red/60"></span> ข่าว
+      </span>
+      <span class="flex items-center gap-2 text-xs text-gray-400">
+        <span class="w-3 h-3 rounded bg-purple-500/40 border border-purple-500/60"></span> บันเทิง
+      </span>
+      <span class="flex items-center gap-2 text-xs text-gray-400">
+        <span class="w-3 h-3 rounded bg-green-500/40 border border-green-500/60"></span> กีฬา
+      </span>
+      <span class="flex items-center gap-2 text-xs text-gray-400">
+        <span class="w-3 h-3 rounded bg-blue-500/40 border border-blue-500/60"></span> สารคดี
+      </span>
+    </div>
+
+    <ScheduleGrid compact={true} />
+  </section>
+
+  <!-- Latest Videos -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="section-title mb-0">วิดีโอล่าสุด</h2>
+      <a href="/videos" class="text-sm text-brand-gold hover:text-brand-gold-light transition-colors flex items-center gap-1">
+        ดูทั้งหมด
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {latestVideos.map((video) => (
+        <a href={`/videos#video-${video.slug}`} class="group block">
+          <div class="relative aspect-video rounded-xl overflow-hidden mb-3 card-hover">
+            <img
+              src={`https://img.youtube.com/vi/${video.youtubeId}/mqdefault.jpg`}
+              alt={video.title}
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+              <div class="w-14 h-14 rounded-full bg-brand-red/90 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6 text-white ml-0.5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </div>
+            </div>
+            <div class="absolute bottom-2 right-2 bg-black/80 text-white text-xs px-2 py-1 rounded font-mono">
+              {video.duration}
+            </div>
+          </div>
+          <h3 class="text-white font-semibold text-sm group-hover:text-brand-gold transition-colors line-clamp-2">
+            {video.title}
+          </h3>
+          <p class="text-gray-500 text-xs mt-1">{video.views} ครั้ง</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Latest News -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="section-title mb-0">ข่าวล่าสุด</h2>
+      <a href="/news" class="text-sm text-brand-gold hover:text-brand-gold-light transition-colors flex items-center gap-1">
+        ดูทั้งหมด
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {latestNews.map((article) => (
+        <a href={`/news/${article.slug}`} class="group block">
+          <div class="flex gap-4 bg-brand-dark-800 rounded-xl p-4 border border-white/5 card-hover">
+            <div class="w-32 h-24 md:w-40 md:h-28 rounded-lg overflow-hidden shrink-0">
+              <img
+                src={article.image}
+                alt={article.title}
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div class="flex flex-col justify-between min-w-0">
+              <div>
+                <span class:list={['category-tag mb-2 inline-block', article.category === 'ข่าว' ? 'tag-news' : article.category === 'บันเทิง' ? 'tag-entertainment' : article.category === 'กีฬา' ? 'tag-sports' : 'tag-documentary']}>
+                  {article.category}
+                </span>
+                <h3 class="text-white font-semibold text-sm group-hover:text-brand-gold transition-colors line-clamp-2">
+                  {article.title}
+                </h3>
+              </div>
+              <span class="text-gray-500 text-xs">{article.date}</span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="relative rounded-2xl overflow-hidden bg-gradient-to-r from-brand-red to-brand-red-dark p-8 md:p-12">
+      <div class="absolute inset-0 opacity-10">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMSI+PHBhdGggZD0iTTM2IDE4YzEuNjU3IDAgMy0xLjM0MyAzLTNzLTEuMzQzLTMtMy0zLTMgMS4zNDMtMyAzIDEuMzQzIDMgMyAzem0wIDZjMS42NTcgMCAzLTEuMzQzIDMtM3MtMS4zNDMtMy0zLTMtMyAxLjM0My0zIDMgMS4zNDMgMyAzIDN6bTAgNmMxLjY1NyAwIDMtMS4zNDMgMy0zcy0xLjM0My0zLTMtMy0zIDEuMzQzLTMgMyAxLjM0MyAzIDMgM3oiLz48L2c+PC9nPjwvc3ZnPg==')] opacity-20"></div>
+      </div>
+      <div class="relative flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <h3 class="text-2xl md:text-3xl font-bold text-white mb-2">รับชม ดาวสยาม TV สด</h3>
+          <p class="text-white/80">รับชมผ่านทีวีดิจิทัลช่อง 7 หรือออนไลน์ได้ทุกที่ทุกเวลา</p>
+        </div>
+        <a href="/schedule" class="bg-white text-brand-red px-8 py-3 rounded-lg font-bold text-sm hover:bg-brand-gold hover:text-brand-dark transition-all whitespace-nowrap shadow-lg">
+          ดูผังรายการ
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

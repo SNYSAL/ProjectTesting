@@ -1,0 +1,96 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { videos } from '../data/videos';
+
+const featuredVideo = videos.find((v) => v.featured) || videos[0];
+const otherVideos = videos.filter((v) => v.slug !== featuredVideo.slug);
+---
+
+<Layout title="วิดีโอ">
+  <!-- Page Header -->
+  <section class="relative bg-brand-dark-800 border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-1.5 h-10 bg-brand-red rounded-full"></div>
+        <h1 class="text-3xl md:text-4xl font-bold text-white">วิดีโอ</h1>
+      </div>
+      <p class="text-gray-400 max-w-2xl">
+        ชมวิดีโอย้อนหลัง สารคดี รายการบันเทิง และไฮไลท์กีฬาจากดาวสยาม TV
+      </p>
+    </div>
+  </section>
+
+  <!-- Featured Video -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8" id={`video-${featuredVideo.slug}`}>
+    <div class="relative rounded-2xl overflow-hidden bg-brand-dark-800 border border-white/5">
+      <div class="aspect-video w-full">
+        <iframe
+          src={`https://www.youtube.com/embed/${featuredVideo.youtubeId}`}
+          title={featuredVideo.title}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          class="w-full h-full"
+          loading="lazy"
+        ></iframe>
+      </div>
+      <div class="p-6 md:p-8">
+        <span class="category-tag tag-news mb-3 inline-block">วิดีโอยอดนิยม</span>
+        <h2 class="text-2xl md:text-3xl font-bold text-white mb-2">{featuredVideo.title}</h2>
+        <p class="text-gray-400 mb-4">{featuredVideo.description}</p>
+        <div class="flex items-center gap-4 text-sm text-gray-500">
+          <span class="flex items-center gap-1">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            {featuredVideo.views} ครั้ง
+          </span>
+          <span class="flex items-center gap-1">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            {featuredVideo.duration}
+          </span>
+          <span>{featuredVideo.date}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Grid -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <h2 class="section-title">วิดีโอทั้งหมด</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {otherVideos.map((video) => (
+        <div id={`video-${video.slug}`} class="group block">
+          <div class="relative aspect-video rounded-xl overflow-hidden mb-3 card-hover">
+            <a href={`https://www.youtube.com/watch?v=${video.youtubeId}`} target="_blank" rel="noopener noreferrer">
+              <img
+                src={`https://img.youtube.com/vi/${video.youtubeId}/mqdefault.jpg`}
+                alt={video.title}
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+              <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+                <div class="w-14 h-14 rounded-full bg-brand-red/90 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                  <svg class="w-6 h-6 text-white ml-0.5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </div>
+              </div>
+            </a>
+            <div class="absolute bottom-2 right-2 bg-black/80 text-white text-xs px-2 py-1 rounded font-mono">
+              {video.duration}
+            </div>
+          </div>
+          <h3 class="text-white font-semibold text-sm group-hover:text-brand-gold transition-colors line-clamp-2">
+            {video.title}
+          </h3>
+          <div class="flex items-center gap-3 mt-1.5 text-xs text-gray-500">
+            <span>{video.views} ครั้ง</span>
+            <span>{video.date}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</Layout>
