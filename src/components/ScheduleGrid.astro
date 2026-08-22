@@ -1,0 +1,64 @@
+---
+import { weeklySchedule, categoryColors, timeSlots } from '../data/schedule';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const days = compact ? weeklySchedule.slice(0, 5) : weeklySchedule;
+---
+
+<div class:list={['overflow-x-auto', !compact && 'pb-4']}>
+  <div class:list={['grid gap-2', compact ? 'grid-cols-[80px_repeat(5,1fr)] min-w-[600px]' : 'grid-cols-[80px_repeat(7,1fr)] min-w-[900px]']}>
+    <!-- Header row -->
+    <div class="bg-brand-dark-700 rounded-lg p-2 text-center">
+      <span class="text-xs text-gray-500">เวลา</span>
+    </div>
+    {days.map((day) => (
+      <div class="bg-brand-dark-700 rounded-lg p-2 text-center">
+        <span class="text-sm font-semibold text-brand-gold">{day.dayThai}</span>
+      </div>
+    ))}
+
+    <!-- Time slots -->
+    {timeSlots.filter((_, i) => i < (compact ? 12 : timeSlots.length)).map((hour) => (
+      <>
+        <div class="bg-brand-dark-800 rounded-lg p-2 text-center border border-white/5">
+          <span class="text-xs font-mono text-gray-500">{hour.toString().padStart(2, '0')}:00</span>
+        </div>
+        {days.map((day) => {
+          const programs = day.programs.filter((p) => {
+            const programStart = p.startHour + p.startMinute / 60;
+            return programStart >= hour && programStart < hour + 1;
+          });
+
+          return (
+            <div class="min-h-[60px] rounded-lg border border-white/5 bg-brand-dark-800/50 p-1 relative">
+              {programs.map((program) => {
+                const colors = categoryColors[program.category];
+                return (
+                  <div
+                    class:list={[
+                      'rounded-md p-1.5 border text-xs cursor-default transition-all hover:scale-[1.02]',
+                      colors.bg,
+                      colors.border,
+                    ]}
+                    title={program.description}
+                  >
+                    <span class:list={['font-semibold block leading-tight', colors.text]}>
+                      {program.name}
+                    </span>
+                    <span class="text-gray-500 text-[10px]">
+                      {program.startHour.toString().padStart(2, '0')}:{program.startMinute.toString().padStart(2, '0')}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          );
+        })}
+      </>
+    ))}
+  </div>
+</div>
